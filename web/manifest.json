@@ -1,0 +1,11 @@
+{
+  "name": "CardioRisk-BD",
+  "short_name": "CardioRisk",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#0A0E17",
+  "theme_color": "#00D2B4",
+  "description": "CardioRisk-BD: Clinical Telemetry & Explainable AI Risk Stratification",
+  "orientation": "portrait-primary",
+  "prefer_related_applications": false
+}

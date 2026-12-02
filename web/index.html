@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <base href="$FLUTTER_BASE_HREF">
+  <meta charset="UTF-8">
+  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
+  <meta name="description" content="CardioRisk-BD: A Multimodal Longitudinal Dataset for Cardiovascular Risk Stratification and Explainable Early-Warning AI">
+
+  <!-- Vercel UX & Accessibility Rule: Never disable zoom -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- iOS meta tags & icons -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="CardioRisk-BD">
+
+  <title>CardioRisk-BD | Multimodal Cardiovascular AI</title>
+  <link rel="manifest" href="manifest.json">
+
+  <style>
+    body {
+      background-color: #0A0E17;
+      margin: 0;
+      padding: 0;
+      color: #F8FAFC;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+    #loading-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      width: 100vw;
+    }
+    .pulse-heart {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      border: 3px solid #00D2B4;
+      border-top-color: transparent;
+      animation: spin 1s linear infinite;
+    }
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+  </style>
+</head>
+<body>
+  <div id="loading-container">
+    <div class="pulse-heart"></div>
+    <p style="margin-top: 16px; font-size: 14px; letter-spacing: 0.5px; color: #00D2B4; font-weight: 600;">CARDIORISK-BD TELEMETRY INITIALIZING...</p>
+  </div>
+  <script src="flutter_bootstrap.js" async></script>
+</body>
+</html>

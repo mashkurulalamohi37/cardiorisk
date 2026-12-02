@@ -1,0 +1,72 @@
+{
+  "MIT-BIH Pretraining Validation": {
+    "accuracy": 94.34,
+    "precision": 98.61,
+    "recall": 89.87,
+    "f1_score": 94.04,
+    "roc_auc": 0.989
+  },
+  "1D-CNN (Scratch)": {
+    "accuracy": 66.67,
+    "precision": 73.53,
+    "recall": 78.12,
+    "specificity": 43.75,
+    "f1_score": 75.76,
+    "roc_auc": 0.532,
+    "confusion_matrix": [
+      [
+        7,
+        9
+      ],
+      [
+        7,
+        25
+      ]
+    ],
+    "params": 5254,
+    "size_kb": 20.5,
+    "latency_ms": 1.08
+  },
+  "CNN-LSTM + HRV (Scratch)": {
+    "accuracy": 72.92,
+    "precision": 74.36,
+    "recall": 90.62,
+    "specificity": 37.5,
+    "f1_score": 81.69,
+    "roc_auc": 0.612,
+    "confusion_matrix": [
+      [
+        6,
+        10
+      ],
+      [
+        3,
+        29
+      ]
+    ],
+    "params": 11126,
+    "size_kb": 43.5,
+    "latency_ms": 1.5
+  },
+  "Stage 4 (MIT-BIH Pretrained + BD Fine-tuned)": {
+    "accuracy": 54.17,
+    "precision": 70.83,
+    "recall": 53.12,
+    "specificity": 56.25,
+    "f1_score": 60.71,
+    "roc_auc": 0.481,
+    "confusion_matrix": [
+      [
+        9,
+        7
+      ],
+      [
+        15,
+        17
+      ]
+    ],
+    "params": 11126,
+    "size_kb": 43.5,
+    "latency_ms": 1.5
+  }
+}
