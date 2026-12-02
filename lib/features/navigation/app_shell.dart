@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../../core/design_system/app_colors.dart';
 import '../../core/design_system/app_typography.dart';
 import '../../core/design_system/app_spacing.dart';
+import '../../core/widgets/severity_badge.dart';
 import '../../data/models/patient.dart';
 import '../../data/mock_cardiorisk_data.dart';
 import '../command_center/command_center_screen.dart';

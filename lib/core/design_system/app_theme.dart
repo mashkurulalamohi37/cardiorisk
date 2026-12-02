@@ -78,15 +78,15 @@ class AppTheme {
         hintStyle: const TextStyle(color: AppColors.textTertiary, fontSize: 13),
         border: OutlineInputBorder(
           borderRadius: AppSpacing.roundedMd,
-          side: const BorderSide(color: AppColors.borderSubtle),
+          borderSide: const BorderSide(color: AppColors.borderSubtle),
         ),
         enabledBorder: OutlineInputBorder(
           borderRadius: AppSpacing.roundedMd,
-          side: const BorderSide(color: AppColors.borderSubtle),
+          borderSide: const BorderSide(color: AppColors.borderSubtle),
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: AppSpacing.roundedMd,
-          side: const BorderSide(color: AppColors.brandTeal, width: 1.5),
+          borderSide: const BorderSide(color: AppColors.brandTeal, width: 1.5),
         ),
       ),
       tooltipTheme: TooltipThemeData(
