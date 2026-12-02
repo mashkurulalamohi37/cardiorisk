@@ -123,36 +123,21 @@ class _EcgWaveformPainter extends CustomPainter {
       }
     }
 
-    // Glow effect
-    final glowPaint = Paint()
-      ..color = lineColor.withOpacity(0.25)
-      ..strokeWidth = 3.5
-      ..style = PaintingStyle.stroke
-      ..strokeCap = StrokeCap.round
-      ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 3);
-    canvas.drawPath(glowPath, glowPaint);
-
-    // Sharp foreground waveform line
+    // Sharp foreground waveform line (clinical monitor precision, no neon blur)
     final linePaint = Paint()
       ..color = lineColor
-      ..strokeWidth = 1.8
+      ..strokeWidth = 1.9
       ..style = PaintingStyle.stroke
       ..strokeCap = StrokeCap.round
       ..strokeJoin = StrokeJoin.round;
     canvas.drawPath(path, linePaint);
 
-    // Glowing scan head dot
+    // Crisp scan head dot
     final scanHeadY = midY - _getEcgOffset((scanHeadX / size.width + phase) % 1.0, rhythm) * (size.height * 0.42);
     final dotPaint = Paint()
-      ..color = Colors.white
+      ..color = lineColor
       ..style = PaintingStyle.fill;
-    canvas.drawCircle(Offset(scanHeadX, scanHeadY), 2.5, dotPaint);
-
-    final dotGlow = Paint()
-      ..color = lineColor.withOpacity(0.7)
-      ..style = PaintingStyle.fill
-      ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 4);
-    canvas.drawCircle(Offset(scanHeadX, scanHeadY), 5.0, dotGlow);
+    canvas.drawCircle(Offset(scanHeadX, scanHeadY), 3.0, dotPaint);
   }
 
   void _drawEcgGrid(Canvas canvas, Size size) {

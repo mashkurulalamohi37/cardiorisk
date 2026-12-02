@@ -321,7 +321,7 @@ class _AppShellState extends State<AppShell> {
       height: 56,
       padding: const EdgeInsets.symmetric(horizontal: 24),
       decoration: const BoxDecoration(
-        color: AppColors.bgCanvas,
+        color: AppColors.bgSurfacePrimary,
         border: Border(bottom: BorderSide(color: AppColors.borderSubtle)),
       ),
       child: Row(

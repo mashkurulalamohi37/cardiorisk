@@ -15,7 +15,7 @@ class CardioRiskApp extends StatelessWidget {
     return MaterialApp(
       title: 'CardioRisk-BD: Clinical Telemetry & Explainable AI',
       debugShowCheckedModeBanner: false,
-      theme: AppTheme.darkTheme,
+      theme: AppTheme.lightTheme,
       home: const AppShell(),
     );
   }

@@ -37,7 +37,14 @@ class CardSurface extends StatelessWidget {
           color: borderColor ?? AppColors.borderSubtle,
           width: 1,
         ),
-        boxShadow: boxShadow,
+        boxShadow: boxShadow ??
+            const [
+              BoxShadow(
+                color: Color(0x080F172A),
+                blurRadius: 10,
+                offset: Offset(0, 2),
+              ),
+            ],
       ),
       child: child,
     );

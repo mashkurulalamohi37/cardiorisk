@@ -217,22 +217,6 @@ class _RadialRiskPainter extends CustomPainter {
         activePaint,
       );
 
-      // Arc Glow
-      final glowPaint = Paint()
-        ..color = tierColor.withOpacity(0.3)
-        ..strokeWidth = 16
-        ..style = PaintingStyle.stroke
-        ..strokeCap = StrokeCap.round
-        ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 8);
-
-      canvas.drawArc(
-        Rect.fromCircle(center: center, radius: radius),
-        startAngle,
-        activeSweep,
-        false,
-        glowPaint,
-      );
-
       // Indicator Head Dot
       final headAngle = startAngle + activeSweep;
       final headX = center.dx + radius * math.cos(headAngle);
@@ -241,13 +225,13 @@ class _RadialRiskPainter extends CustomPainter {
       final dotPaint = Paint()
         ..color = Colors.white
         ..style = PaintingStyle.fill;
-      canvas.drawCircle(Offset(headX, headY), 5, dotPaint);
+      canvas.drawCircle(Offset(headX, headY), 5.5, dotPaint);
 
       final dotHalo = Paint()
         ..color = tierColor
         ..style = PaintingStyle.stroke
-        ..strokeWidth = 2;
-      canvas.drawCircle(Offset(headX, headY), 8, dotHalo);
+        ..strokeWidth = 3.0;
+      canvas.drawCircle(Offset(headX, headY), 6.5, dotHalo);
     }
   }
 

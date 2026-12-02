@@ -109,13 +109,11 @@ class _AnatomicalHeartPainter extends CustomPainter {
     final w = size.width;
     final h = size.height;
 
-    // 1. Draw glowing ambient halo behind heart
+    // 1. Subtle clinical backing circle (no neon glow)
     final haloPaint = Paint()
-      ..color = (stressLevel > 0.6 ? AppColors.severityCritical : AppColors.brandTeal)
-          .withOpacity(0.18 + 0.12 * pulseFactor)
-      ..style = PaintingStyle.fill
-      ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 28);
-    canvas.drawCircle(Offset(cx, cy), w * 0.35, haloPaint);
+      ..color = (stressLevel > 0.6 ? AppColors.severityCriticalBg : AppColors.severityStableBg)
+      ..style = PaintingStyle.fill;
+    canvas.drawCircle(Offset(cx, cy), w * 0.38, haloPaint);
 
     // 2. Base Heart Muscle Path
     final heartPath = Path();
@@ -184,17 +182,9 @@ class _AnatomicalHeartPainter extends CustomPainter {
       cx + w * 0.08, cy + h * 0.28,
     );
 
-    final arteryGlow = Paint()
-      ..color = AppColors.telemetryEcg.withOpacity(0.5)
-      ..strokeWidth = 4.0
-      ..style = PaintingStyle.stroke
-      ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 3);
-    canvas.drawPath(ladArtery, arteryGlow);
-    canvas.drawPath(rcaArtery, arteryGlow);
-
     final arteryLine = Paint()
-      ..color = AppColors.telemetryEcg
-      ..strokeWidth = 2.0
+      ..color = AppColors.brandCyan
+      ..strokeWidth = 2.2
       ..style = PaintingStyle.stroke
       ..strokeCap = StrokeCap.round;
     canvas.drawPath(ladArtery, arteryLine);

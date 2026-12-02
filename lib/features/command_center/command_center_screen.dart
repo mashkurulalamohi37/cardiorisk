@@ -314,7 +314,7 @@ class _CommandCenterScreenState extends State<CommandCenterScreen> {
                     fontFamily: 'monospace',
                     fontSize: 10,
                     fontWeight: FontWeight.w700,
-                    color: isSelected ? Colors.white : AppColors.textTertiary,
+                    color: isSelected ? activeColor : AppColors.textTertiary,
                   ),
                 ),
               ),

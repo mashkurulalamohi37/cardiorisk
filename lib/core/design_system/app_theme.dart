@@ -4,18 +4,18 @@ import 'app_typography.dart';
 import 'app_spacing.dart';
 
 class AppTheme {
-  static ThemeData get darkTheme {
+  static ThemeData get lightTheme {
     return ThemeData(
       useMaterial3: true,
-      brightness: Brightness.dark,
+      brightness: Brightness.light,
       scaffoldBackgroundColor: AppColors.bgCanvas,
-      colorScheme: const ColorScheme.dark(
+      colorScheme: const ColorScheme.light(
         primary: AppColors.brandTeal,
         secondary: AppColors.brandCyan,
         surface: AppColors.bgSurfacePrimary,
         error: AppColors.severityCritical,
-        onPrimary: AppColors.bgCanvas,
-        onSecondary: AppColors.bgCanvas,
+        onPrimary: Colors.white,
+        onSecondary: Colors.white,
         onSurface: AppColors.textPrimary,
         onError: Colors.white,
       ),
@@ -29,12 +29,19 @@ class AppTheme {
         margin: EdgeInsets.zero,
       ),
       appBarTheme: const AppBarTheme(
-        backgroundColor: AppColors.bgCanvas,
+        backgroundColor: AppColors.bgSurfacePrimary,
         elevation: 0,
         scrolledUnderElevation: 0,
         centerTitle: false,
         titleTextStyle: AppTypography.heading1,
         iconTheme: IconThemeData(color: AppColors.textPrimary),
+      ),
+      navigationBarTheme: NavigationBarThemeData(
+        backgroundColor: AppColors.bgSurfacePrimary,
+        indicatorColor: AppColors.brandTealGlow,
+        labelTextStyle: WidgetStateProperty.all(
+          const TextStyle(fontSize: 11.5, fontWeight: FontWeight.w600, color: AppColors.textSecondary),
+        ),
       ),
       dividerTheme: const DividerThemeData(
         color: AppColors.borderSubtle,
@@ -43,8 +50,9 @@ class AppTheme {
       ),
       elevatedButtonTheme: ElevatedButtonThemeData(
         style: ElevatedButton.styleFrom(
-          backgroundColor: AppColors.brandTeal,
-          foregroundColor: AppColors.bgCanvas,
+          backgroundColor: AppColors.brandNavy,
+          foregroundColor: Colors.white,
+          elevation: 0,
           minimumSize: const Size(AppSpacing.minTouchTarget, AppSpacing.minTouchTarget),
           padding: AppSpacing.paddingButton,
           shape: RoundedRectangleBorder(
@@ -59,6 +67,7 @@ class AppTheme {
       outlinedButtonTheme: OutlinedButtonThemeData(
         style: OutlinedButton.styleFrom(
           foregroundColor: AppColors.textPrimary,
+          backgroundColor: AppColors.bgSurfacePrimary,
           minimumSize: const Size(AppSpacing.minTouchTarget, AppSpacing.minTouchTarget),
           padding: AppSpacing.paddingButton,
           side: const BorderSide(color: AppColors.borderStrong),
@@ -73,7 +82,7 @@ class AppTheme {
       ),
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
-        fillColor: AppColors.bgSurfaceSecondary,
+        fillColor: AppColors.bgSurfacePrimary,
         contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
         hintStyle: const TextStyle(color: AppColors.textTertiary, fontSize: 13),
         border: OutlineInputBorder(
@@ -91,11 +100,10 @@ class AppTheme {
       ),
       tooltipTheme: TooltipThemeData(
         decoration: BoxDecoration(
-          color: AppColors.bgSurfaceSecondary,
+          color: AppColors.brandNavy,
           borderRadius: AppSpacing.roundedSm,
-          border: Border.all(color: AppColors.borderStrong),
         ),
-        textStyle: const TextStyle(color: AppColors.textPrimary, fontSize: 12),
+        textStyle: const TextStyle(color: Colors.white, fontSize: 12),
       ),
     );
   }

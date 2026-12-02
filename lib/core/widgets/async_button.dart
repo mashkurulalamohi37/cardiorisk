@@ -51,7 +51,7 @@ class _AsyncButtonState extends State<AsyncButton> {
         child: CircularProgressIndicator(
           strokeWidth: 2.2,
           valueColor: AlwaysStoppedAnimation<Color>(
-            widget.isSecondary ? effectiveColor : AppColors.bgCanvas,
+            widget.isSecondary ? effectiveColor : Colors.white,
           ),
         ),
       );
@@ -93,7 +93,8 @@ class _AsyncButtonState extends State<AsyncButton> {
         onPressed: _isLoading ? null : _handlePress,
         style: ElevatedButton.styleFrom(
           backgroundColor: effectiveColor,
-          foregroundColor: AppColors.bgCanvas,
+          foregroundColor: Colors.white,
+          elevation: 0,
           padding: const EdgeInsets.symmetric(horizontal: 16),
           shape: RoundedRectangleBorder(borderRadius: AppSpacing.roundedMd),
         ),
